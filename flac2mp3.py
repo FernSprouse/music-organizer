@@ -3,7 +3,6 @@
 # flac2mp3.py
 # Script to convert a flac dir to mp3 dir
 
-# imports
 import argparse
 import datetime
 import os
@@ -22,7 +21,6 @@ from tqdm import tqdm
 
 def get_file_list(target_dir: os.PathLike, search_exp: Sequence[str]) -> tuple[Path, list[Path]]:
 
-    # check target_dir
     target_dir = Path(target_dir)
     if not target_dir.is_dir():
         raise NotADirectoryError(f'target directory {target_dir} is not a directory')
@@ -39,12 +37,10 @@ def get_file_list(target_dir: os.PathLike, search_exp: Sequence[str]) -> tuple[P
 
 def get_changelog(sdir: os.PathLike, tdir: os.PathLike, mkdir: bool = False) -> Iterable[Path]:
 
-    # ensure sdir is Path
     sdir = Path(sdir)
     if not sdir.is_dir():
         raise NotADirectoryError(f'target directory {sdir} is not a directory')
 
-    # ensure tdir is Path
     tdir = Path(tdir)
     if not tdir.is_dir():
         if not mkdir:
@@ -86,18 +82,15 @@ def get_changelog(sdir: os.PathLike, tdir: os.PathLike, mkdir: bool = False) -> 
 
 def generate_commands(sources: Iterable[Path], sdir: os.PathLike, tdir: os.PathLike, tsuffix: str = '.mp3', qscale: int = 0, diff_dir: os.PathLike | None = None) -> Sequence[str]:
 
-    # check that tdir is Path and dir
     tdir = Path(tdir)
     if not tdir.is_dir():
         raise NotADirectoryError(f'target directory {tdir} is not a directory')
 
-    # check that sdir is Path and dir
     sdir = Path(sdir)
     if not sdir.is_dir():
         raise NotADirectoryError(f'target directory {sdir} is not a directory')
 
-    # check that qscale between 0 and 9
-    if qscale < 0 or qscale > 9:
+    if (qscale < 0) or (qscale > 9):
         raise ValueError(f'qscale {qscale} out of bounds [0-9], see https://trac.ffmpeg.org/wiki/Encode/MP3 for more info')
 
     # iterate over each source to create a changelog list of tuples with proper extensions
@@ -203,7 +196,6 @@ if __name__ == '__main__':
     parser.add_argument('-l', '--log', type=Path, default=None)
     args = parser.parse_args()
 
-    # pass arguments to main function
     main(
         sdir=args.sdir,
         tdir=args.tdir,
