@@ -1,7 +1,9 @@
 #!/usr/bin/env python
 
 # flac2mp3.py
-# Script to convert a flac dir to mp3 dir
+# script to convert a flac dir to mp3 dir
+# make executable: `$ chmod +x flac2mp3.py`
+# then run: `$ flac2mp3.py "flac input dir" "mp3 output dir"`
 
 import argparse
 import datetime
