@@ -191,7 +191,7 @@ if __name__ == '__main__':
     )
     parser.add_argument('sdir', type=Path)
     parser.add_argument('tdir', type=Path)
-    parser.add_argument('-q', '--qscale', type=int, default=2)
+    parser.add_argument('-q', '--qscale', type=int, default=3)
     parser.add_argument('-d', '--diff', type=Path, default=None)
     parser.add_argument('-l', '--log', type=Path, default=None)
     args = parser.parse_args()
