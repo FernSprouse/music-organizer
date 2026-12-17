@@ -165,11 +165,9 @@ def main(sdir: os.PathLike, tdir: os.PathLike, qscale: int, diff: os.PathLike | 
         diff_dir=diff_dir
     )
 
-    # write commands to log_file if exists
     if log_file:
         log_file.writelines(commands)
 
-    # run commands in multiprocessing pool
     print(f'converting {len(commands)} files from {sdir} to {tdir}')
     exceptions = 0
     with Pool(processes=os.cpu_count()) as pool:
@@ -180,13 +178,11 @@ def main(sdir: os.PathLike, tdir: os.PathLike, qscale: int, diff: os.PathLike | 
                 print(f'command: {r.args}\nreturns: {r.returncode}\nout: {r.stdout.decode()}\nerr: {r.stderr.decode()}')
     print(f'conversion complete with {exceptions} errors')
 
-    # close log file
     if log_file:
         log_file.close()
 
 
 if __name__ == '__main__':
-    # parse arguments for sdir, tdir, mkdir, overwrite
     parser = argparse.ArgumentParser(
         prog='flac2mp3',
         description='Converts a flac dir to mp3 dir',
